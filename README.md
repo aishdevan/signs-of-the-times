@@ -19,3 +19,17 @@ The starting inventory includes 197 records from the project workbook. Three add
 The cover is an AI illustration. The archive photograph [Yahoo! Vacancy](https://commons.wikimedia.org/wiki/File:Yahoo!_Vacancy.jpg) by Daniel Spisak is reproduced unchanged under [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Other third-party images are linked from their publishers and may become unavailable. Rights remain with the respective creators. Text-only treatments are editorial transcriptions or descriptions. Map data © OpenStreetMap contributors. Inter and Leaflet license files are included.
 
 See [DEVELOPMENT.md](DEVELOPMENT.md) for setup and deployment.
+
+## The Billboard Index
+
+[Explore six measures](https://signs-of-the-times-sf.thrivingcockatoo64.chatgpt.site/#index). Select a year, a dated quarter, or the full archive. The US-101 filter uses highway names in the location field. The 101 Ads filter uses Dan Berte’s credited source records. Those two groups overlap.
+
+- **AI Takeover** counts explicit AI language, including agents and named tools, even in a critical message.
+- **Human Replacement** counts direct pitches to replace workers or avoid hiring. **Talent** counts direct recruitment appeals and Google’s documented 2004 puzzle.
+- **Jargon** counts entries containing at least one glossary term. It does not test reader comprehension.
+- **Hype Cycle** tracks one archive category at a time. Some source records were automatically classified.
+- **Attention Wars** ranks advertisers by their number of identified archive entries. Ties show the individual leader’s share.
+
+[The calculation rules](lib/billboard-index.mjs) run on published archive entries. The unit is one record. Multiple billboards for an advertiser can count, and dates can be approximate. Quarterly analysis uses only the first explicitly dated sighting or photograph per record. Add an optional ISO date in the observed field to include future submissions in quarterly analysis. Percentages describe archive coverage. They cannot estimate ad spend, traffic impressions or the share of all Bay Area billboards.
+
+Click a dot for its underlying sign, check the excluded records, or export the current evidence as CSV. The 1600 × 900 share graphic includes sample sizes. Shared links reopen the live sample, so results may change as the collection grows. Keep a dated export if you want a fixed snapshot.

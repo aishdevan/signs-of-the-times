@@ -24,6 +24,8 @@ import {
   GalleryHorizontalEnd,
   CalendarRange,
 } from "lucide-react";
+import BillboardIndex, { IndexTeaser } from "./BillboardIndex";
+import { corrected } from "../lib/billboard-index.mjs";
 import seed from "../public/boards.json";
 
 const get = (id) => seed.find((d) => d.id === id);
@@ -183,7 +185,7 @@ function Header({ show, page, menu, setMenu }) {
           ["archive", "Archive"],
           ["map", "Map"],
           ["compare", "Then & Now"],
-          ["data", "Data"],
+          ["index", "Billboard Index"],
           ["play", "Guess the Year"],
         ].map(([k, t]) => (
           <button
@@ -454,6 +456,7 @@ function Stories({ all, open, show }) {
           </div>
         </div>
       </section>
+      <IndexTeaser all={all} show={show} />
       <section className="wrap highlights">
         <h2>
           From the <i>archive.</i>
@@ -616,12 +619,12 @@ function Detail({ b, close, open, all, random }) {
             {label(b)} · {name(b.era)}
           </div>
           <h3>{b.name}</h3>
-          <p>{boardCopy(b)}</p>
+          <p>{corrected(b) === b.copy ? boardCopy(b) : corrected(b)}</p>
           <small>
             <MapPin size={15} /> {b.location}
           </small>
           <small>
-            {b.note}
+            {b.observed ? "Seen " + b.observed : b.note}
             {b.confidence ? " · " + b.confidence + " confidence" : ""}
           </small>
           {b === yahoo ? (
@@ -907,7 +910,7 @@ function Game({ all, open }) {
         <div aria-live="polite">
           <p>
             {guess === b.year ? "Exactly right!" : "It was " + b.year + "."}{" "}
-            {b.note}
+            {b.observed ? "Seen " + b.observed : b.note}
           </p>
           <button
             className="pill navy"
@@ -1197,6 +1200,13 @@ function Submit({ session, refresh, show, review }) {
                 const board = Object.fromEntries(
                   new FormData(ev.currentTarget),
                 );
+                if (
+                  board.observed &&
+                  !board.observed.startsWith(board.year + "-")
+                ) {
+                  err("The sighting date must match the year spotted.");
+                  return;
+                }
                 if (board.lat && board.lng)
                   board.geo = [Number(board.lat), Number(board.lng)];
                 else if (board.lat || board.lng) {
@@ -1234,6 +1244,15 @@ function Submit({ session, refresh, show, review }) {
                   />
                 </label>
               ))}
+              <label className="span">
+                Date spotted (optional, used for the quarterly Index)
+                <input
+                  name="observed"
+                  type="date"
+                  max={new Date().toISOString().slice(0, 10)}
+                  defaultValue={b.observed || ""}
+                />
+              </label>
               <label className="span">
                 Category
                 <select
@@ -1322,6 +1341,7 @@ export default function Home() {
         "archive",
         "compare",
         "map",
+        "index",
         "data",
         "play",
         "submit",
@@ -1331,7 +1351,8 @@ export default function Home() {
         : "home",
     );
     filterBy(Object.fromEntries(new URLSearchParams(query)));
-    window.scrollTo(0, 0);
+    if (key !== "index" || !document.querySelector(".ixWrap"))
+      window.scrollTo(0, 0);
   }
   effect(() => {
     refresh();
@@ -1376,13 +1397,18 @@ export default function Home() {
             <Stories {...props} />
           </>
         ) : (
-          <section className="wrap sub" key={page + JSON.stringify(filter)}>
+          <section
+            className={"wrap sub " + (page === "index" ? "ixWrap" : "")}
+            key={page + JSON.stringify(filter)}
+          >
             {page === "archive" ? (
               <Archive {...props} />
             ) : page === "map" ? (
               <MapPage {...props} />
             ) : page === "compare" ? (
               <Compare {...props} />
+            ) : page === "index" ? (
+              <BillboardIndex {...props} Photo={Photo} />
             ) : page === "data" ? (
               <Data {...props} />
             ) : page === "play" ? (
@@ -1400,6 +1426,7 @@ export default function Home() {
         </button>
         <div>
           <button onClick={() => show("submit")}>Submit a billboard</button>
+          <button onClick={() => show("data")}>Archive data</button>
           <button onClick={() => show("review")}>Review submissions</button>
           <a
             href="https://github.com/aishdevan/signs-of-the-times"

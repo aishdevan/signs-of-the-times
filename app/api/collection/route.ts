@@ -59,6 +59,7 @@ const boardSchema = z
     copy: z.string().trim().min(1).max(600),
     location: z.string().trim().min(2).max(180),
     year: z.coerce.number().int().min(1900).max(new Date().getFullYear()),
+    observed: z.union([z.literal(""), z.string().date()]).optional(),
     credit: z.string().trim().max(120),
     photo: z.union([z.literal(""), link]),
     sources: link,
@@ -67,7 +68,13 @@ const boardSchema = z
       .tuple([z.number().min(36).max(39.5), z.number().min(-124).max(-120)])
       .optional(),
   })
-  .refine((b) => !b.photo || !!b.credit);
+  .refine((b) => !b.photo || !!b.credit)
+  .refine(
+    (b) =>
+      !b.observed ||
+      (b.observed.startsWith(b.year + "-") &&
+        b.observed <= new Date().toISOString().slice(0, 10)),
+  );
 export async function POST(req: Request) {
   const { user, owner } = await identity();
   if (!user) return reply({ error: "Sign in to contribute." }, 401);
@@ -138,18 +145,16 @@ export async function POST(req: Request) {
       429,
     );
   const id = crypto.randomUUID();
-  await db
-    .insert(submissions)
-    .values({
+  await db.insert(submissions).values({
+    id,
+    author: user.userId,
+    created: Date.now(),
+    status: owner ? "live" : "pending",
+    board: JSON.stringify({
+      ...parsed.data,
       id,
-      author: user.userId,
-      created: Date.now(),
-      status: owner ? "live" : "pending",
-      board: JSON.stringify({
-        ...parsed.data,
-        id,
-        note: "Community contribution",
-      }),
-    });
+      note: "Community contribution",
+    }),
+  });
   return reply({ ok: true });
 }

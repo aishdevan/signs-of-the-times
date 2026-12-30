@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./index.css";
 const title = "Signs of the Times — The SF Billboard Archive";
 const description =
   "Travel through Silicon Valley’s history one billboard at a time. Explore the archive, map the commute, or guess the year.";

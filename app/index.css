@@ -1,0 +1,664 @@
+.ixWrap {
+  padding-top: clamp(34px, 4.3vw, 80px);
+}
+.ixTeaser,
+.ixEditorial,
+.ixRow,
+.ixTools,
+.ixSample,
+.ixText,
+.ixSegment,
+.ixField,
+.ixTabs button,
+.ixCompare > div,
+.ix summary,
+.ixRanks button {
+  display: flex;
+  align-items: center;
+}
+.ixTeaser,
+.ixRow,
+.ixSample,
+.ixCompare > div,
+.ix summary,
+.ixRanks button {
+  justify-content: space-between;
+  gap: 20px;
+}
+.ixTeaser {
+  margin: 0 var(--pad) 6vw;
+  padding: 4.3vw;
+  border-radius: 26px;
+  background: linear-gradient(110deg, #fff0dd, #ffdbcd);
+}
+.ixTeaser h3 {
+  max-width: 800px;
+  margin-top: 18px;
+  font-size: clamp(1.9rem, 3.45vw, 4rem);
+}
+.ixTeaser h3 b {
+  color: #cf3518;
+}
+.ixTeaser p {
+  margin-bottom: 0;
+}
+.ixTeaser button {
+  flex-shrink: 0;
+}
+.ix h2 {
+  font-size: clamp(3rem, 5vw, 6rem);
+}
+.ix h3 {
+  font-size: clamp(1.6rem, 2.25vw, 2.95rem);
+}
+.ix p {
+  color: #465264;
+  margin: 12px 0;
+}
+.ixTools {
+  gap: 20px;
+}
+.ix .pill {
+  height: 45px;
+  font-size: 0.91rem;
+  padding: 0 19px;
+}
+.ixText,
+.ixSample a {
+  font-size: 0.9rem;
+  font-weight: 580;
+  gap: 8px;
+  white-space: nowrap;
+}
+.ixText:hover,
+.ixList button:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.ix button:disabled {
+  opacity: 0.55;
+}
+.ixControls {
+  margin: 16px 0 26px;
+}
+.ixControls .ixTools {
+  gap: 10px;
+}
+.ixControls p {
+  font-size: 1.07rem;
+  max-width: 630px;
+}
+.ixField {
+  position: relative;
+  white-space: nowrap;
+  font-size: 0.9rem;
+  font-weight: 560;
+  border: 1px solid #d5d9de;
+  background: #fff;
+  border-radius: 12px;
+  height: 46px;
+}
+.ixField span {
+  color: #647081;
+  padding-left: 15px;
+  font-size: 0.84rem;
+  font-weight: 450;
+}
+.ixField select {
+  border: none;
+  background: transparent;
+  appearance: none;
+  cursor: pointer;
+  height: 100%;
+  min-width: 0;
+  padding: 0 32px 0 9px;
+  flex: 1;
+}
+.ixField svg {
+  pointer-events: none;
+  position: absolute;
+  right: 11px;
+}
+.ixTabs {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.ixTabs button {
+  align-items: flex-start;
+  flex-direction: column;
+  border: 1px solid #dfe3e8;
+  border-radius: 17px;
+  padding: 17px 10px 15px 18px;
+  gap: 8px;
+  text-align: left;
+}
+.ixTabs button[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--tone);
+}
+.ixTabs button:hover {
+  border-color: var(--tone);
+  transform: translateY(-2px);
+}
+.ixTabs svg {
+  color: var(--tone);
+}
+.ixTabs span {
+  font-size: clamp(0.88rem, 1vw, 1.08rem);
+  line-height: 1.15;
+  letter-spacing: -0.032em;
+  font-weight: 560;
+}
+.ixTabs b {
+  font-size: clamp(1.55rem, 2.1vw, 2.8rem);
+  letter-spacing: -0.055em;
+  font-weight: 620;
+  margin-top: auto;
+}
+.ixHero,
+.ixAnalysis,
+.ixRecords {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.ixHero {
+  background: var(--paper);
+  border-radius: 26px;
+  gap: 5%;
+  padding: clamp(26px, 3.35vw, 66px) 4.4vw;
+  align-items: center;
+}
+.ixReading > strong {
+  display: block;
+  font-size: clamp(5.6rem, 9.6vw, 12.6rem);
+  letter-spacing: -0.085em;
+  color: var(--tone);
+  line-height: 1;
+  margin: 16px 0 12px -0.04em;
+  font-weight: 650;
+}
+.ixReading .ixField {
+  max-width: 300px;
+  margin-top: 14px;
+}
+.ixReading h3 {
+  font-weight: 570;
+  letter-spacing: -0.044em;
+  line-height: 1.15;
+  text-wrap: pretty;
+}
+.ixReading .pill {
+  margin-top: 26px;
+}
+.ixViz {
+  width: 100%;
+  text-align: center;
+  max-width: 660px;
+  margin: auto;
+}
+.ixDots {
+  display: grid;
+  margin: auto;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  width: min(100%, calc(var(--cols) * 56px));
+}
+.ixDots button {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.ixDots span {
+  width: 73%;
+  height: 73%;
+  background: #111b2b29;
+  border-radius: 50%;
+  transition: transform 0.16s;
+}
+.ixDots .hit span {
+  background: var(--tone);
+}
+.ixDots button:hover span,
+.ixDots button:focus-visible span {
+  transform: scale(1.22);
+  background: var(--ink);
+}
+.ixViz small {
+  display: block;
+  margin-top: 18px;
+  font-weight: 510;
+  line-height: 1.35;
+  min-height: 1.4em;
+}
+.ixSample {
+  margin: 20px 0 8px;
+  font-size: 0.94rem;
+  letter-spacing: -0.01em;
+  font-weight: 570;
+}
+.ix .ixCaveat {
+  font-size: 0.93rem;
+  max-width: 960px;
+  margin-top: 0;
+}
+.ixEmpty {
+  font-size: 1.4rem;
+  text-align: center;
+}
+.ixAnalysis {
+  margin: 52px 0;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 5%;
+  align-items: start;
+}
+.ixTrend p,
+.ixCompare p {
+  font-size: 0.94rem;
+}
+.ixTrend p {
+  margin-bottom: 15px;
+}
+.ixBar {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  grid-template-columns: 78px 1fr 65px 75px;
+  text-align: left;
+  gap: 12px;
+  font-size: 0.94rem;
+  padding: 10px 0;
+}
+.ixBar b,
+.ixBar small {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.ixBar small {
+  color: #505c6d;
+}
+.ixBar[aria-pressed="true"] span {
+  font-weight: 700;
+}
+.ixBar > div,
+.ixBar > div > div {
+  background: #edf0f3;
+  height: 18px;
+  border-radius: 5px;
+}
+.ixBar > div > div {
+  background: var(--tone);
+  opacity: 0.55;
+}
+.ixBar[aria-pressed="true"] > div > div,
+.ixBar:hover > div > div {
+  opacity: 1;
+}
+.ixBar:hover span {
+  text-decoration: underline;
+}
+.ixCompare {
+  background: #f4f6f8;
+  border-radius: 22px;
+  padding: clamp(24px, 2.5vw, 44px);
+}
+.ixCompare .ixField {
+  margin: 20px 0 10px;
+}
+.ixCompare > div {
+  padding: 14px 0;
+  border-bottom: 1px solid #111b2b25;
+}
+.ixCompare b {
+  font-size: 1.45rem;
+  margin-left: auto;
+  letter-spacing: -0.04em;
+}
+.ixCompare small {
+  width: 90px;
+  text-align: right;
+}
+.ixCompare p {
+  margin-bottom: 0;
+}
+.ix details {
+  padding: 20px 0;
+  border-block: 1px solid var(--line);
+}
+.ix summary {
+  font-size: 1.18rem;
+  font-weight: 570;
+  cursor: pointer;
+  letter-spacing: -0.03em;
+}
+.ix summary::-webkit-details-marker {
+  display: none;
+}
+.ix details[open] svg {
+  transform: rotate(180deg);
+}
+.ix details p {
+  max-width: 880px;
+}
+.ix dl {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 30px;
+  margin: 24px 0;
+}
+.ix dt {
+  font-weight: 650;
+}
+.ix dd {
+  margin: 3px 0;
+  color: #465264;
+}
+.ixEvidence,
+.ixLeaders {
+  margin: 56px 0 64px;
+  scroll-margin: 32px;
+}
+.ixEvidence .ixRow + .ixRow {
+  margin: 24px 0;
+}
+.ixSegment {
+  padding: 4px;
+  border-radius: 13px;
+  background: #f0f2f5;
+  gap: 4px;
+}
+.ixSegment button {
+  padding: 10px 15px;
+  font-size: 0.9rem;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  border-radius: 10px;
+}
+.ixSegment button[aria-pressed="true"] {
+  background: white;
+  box-shadow: 0 1px 5px #14283f24;
+}
+.ixEvidence .search {
+  max-width: 325px;
+  height: 46px;
+}
+.ixRecords {
+  gap: 0 4%;
+}
+.ixRecords > button {
+  display: grid;
+  grid-template-columns: 32% 1fr;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  padding: 20px 0;
+  text-align: left;
+  gap: 18px;
+  min-width: 0;
+}
+.ixRecords > button:hover strong {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.ixRecords .photo {
+  border-radius: 10px;
+  aspect-ratio: 1.55;
+}
+.ixRecords .typeAd strong {
+  font-size: 7cqw;
+}
+.ixRecords .typeAd small {
+  display: none;
+}
+.ixRecords strong {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  margin: 5px 0;
+  font-size: 1.04rem;
+  font-weight: 580;
+  letter-spacing: -0.027em;
+}
+.ixRecords small {
+  display: block;
+  color: #546174;
+}
+.ixRecords .ixReason {
+  color: #3f4859;
+  font-weight: 530;
+}
+.ixEditorial {
+  background: #14263e;
+  color: white;
+  border-radius: 24px;
+  padding: 4vw;
+  gap: 7%;
+}
+.ixEditorial > div {
+  flex: 1;
+}
+.ixEditorial h3 {
+  font-size: clamp(2.3rem, 4vw, 4.4rem);
+  margin: 20px 0;
+}
+.ixEditorial p {
+  color: #dfe7f4;
+}
+.ixEditorial button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font-size: 1.15rem;
+  font-weight: 550;
+  padding: 19px 0;
+  letter-spacing: -0.03em;
+}
+.ixEditorial button + button {
+  border-top: 1px solid #ffffff45;
+}
+.ixEditorial small {
+  display: block;
+  color: #ffd884;
+  margin-bottom: 6px;
+}
+.ixEditorial button:hover {
+  color: #ffd884;
+}
+.ixRanks {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+}
+.ixRanks button {
+  gap: 8px;
+  border-radius: 10px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  text-align: left;
+  overflow-wrap: anywhere;
+  font-size: 0.9rem;
+}
+.ixRanks button[aria-pressed="true"] {
+  background: var(--paper);
+  border-color: var(--tone);
+}
+.ixList button {
+  display: block;
+  text-align: left;
+  padding: 8px 0;
+}
+.ixList {
+  margin-top: 18px;
+}
+.ix {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1180px) {
+  header nav {
+    gap: 1.5vw;
+  }
+  .ixTabs button {
+    padding: 14px 9px;
+  }
+  .ixTabs span {
+    font-size: 0.85rem;
+  }
+  .ixRow.ixControls {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .ixRanks {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@media (max-width: 930px) {
+  .ixTabs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ixTabs button {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    align-items: center;
+    padding: 12px;
+    gap: 5px;
+  }
+  .ixTabs b {
+    grid-column: 1/-1;
+  }
+  .ixAnalysis,
+  .ixRecords {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+  .ixRecords {
+    gap: 0;
+  }
+  .ixRow,
+  .ixTools {
+    flex-wrap: wrap;
+  }
+  .ixRow.ixHeading {
+    gap: 14px;
+  }
+  .ixEvidence .search {
+    max-width: none;
+  }
+  .ixTeaser {
+    flex-direction: column;
+    align-items: start;
+  }
+  .ixTeaser h3 {
+    max-width: 550px;
+  }
+}
+@media (max-width: 700px) {
+  .ixHero {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 26px 20px;
+  }
+  .ixReading > strong {
+    font-size: 5rem;
+  }
+  .ixTeaser {
+    padding: 26px 20px;
+  }
+  .ixTeaser h3 {
+    font-size: 1.65rem;
+  }
+  .ix h2 {
+    font-size: clamp(2rem, 9.3vw, 3.4rem);
+  }
+  .ix h3 {
+    font-size: 1.45rem;
+  }
+  .ixTools {
+    gap: 14px;
+  }
+  .ixControls .ixTools {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .ixControls p {
+    margin: 0 0 12px;
+  }
+  .ixControls .ixField span {
+    display: none;
+  }
+  .ixField {
+    min-width: 0;
+  }
+  .ixTabs {
+    gap: 6px;
+  }
+  .ixTabs button {
+    display: flex;
+    padding: 10px;
+    align-items: flex-start;
+    border-radius: 13px;
+  }
+  .ixTabs span {
+    font-size: 0.83rem;
+    min-height: 2.35em;
+  }
+  .ixTabs b {
+    font-size: 1.35rem;
+  }
+  .ixBar {
+    grid-template-columns: 60px 1fr 46px 62px;
+    gap: 6px;
+    font-size: 0.84rem;
+  }
+  .ixBar small {
+    font-size: 0.78rem;
+  }
+  .ixSegment {
+    gap: 2px;
+    width: 100%;
+  }
+  .ixSegment button {
+    font-size: 0.78rem;
+    padding: 10px 3px;
+    flex: 1;
+  }
+  .ixSample {
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 0.87rem;
+  }
+  .ixRecords > button {
+    grid-template-columns: 29% 1fr;
+    gap: 12px;
+  }
+  .ixEditorial {
+    display: block;
+    padding: 24px;
+  }
+  .ixRanks {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ix dl {
+    display: block;
+  }
+  .ix dt {
+    margin-top: 14px;
+  }
+  .ixCompare > div {
+    gap: 9px;
+  }
+  .ixCompare small {
+    width: auto;
+  }
+  .ixTrend .ixRow {
+    gap: 10px;
+  }
+  .ixRecords .photo {
+    aspect-ratio: 1;
+  }
+  .ixReading .eyebrow {
+    line-height: 1.6;
+  }
+}
